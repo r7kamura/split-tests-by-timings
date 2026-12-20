@@ -6,12 +6,30 @@ GitHub Action to split test files based on JUnit XML reports, as [`circleci test
 
 ### Inputs
 
-- `reports`: Path to directory where JUnit XML reports are stored (e.g. `tmp/junit-xml-reports`).
-- `glob`: Glob pattern to search test files (e.g. `spec/**/*_spec.rb`).
-- `index`: 0-based index of test node (e.g. `0`).
-- `total`: Total count of test nodes (e.g. `4`).
-- `working-directory`: Optional. Working directory to run the action. Defaults to `.` (e.g. `path/to/app`).
-- `architecture`: Optional. CPU architecture for `mtsmfm/split-test` binary. Defaults to `x86_64` (e.g. `aarch64`).
+- `reports`
+  - Path to directory where JUnit XML reports are stored.
+  - Required
+  - Example: `tmp/junit-xml-reports`
+- `glob`
+  - Glob pattern to search test files.
+  - Required
+  - Example: `spec/**/*_spec.rb`
+- `index`
+  - 0-based index of test node.
+  - Required
+  - Example: `0`
+- `total`
+  - Total count of test nodes.
+  - Required
+  - Example: `4`
+- `working-directory`
+  - Working directory to run the action.
+  - Default: `.`
+  - Example: `path/to/app`
+- `architecture`
+  - CPU architecture for `mtsmfm/split-test` binary.
+  - Default: `x86_64`
+  - Example: `aarch64`
 
 ### Outputs
 
