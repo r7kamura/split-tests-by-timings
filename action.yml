@@ -5,7 +5,12 @@ inputs:
     description: Path to directory where JUnit XML reports are stored.
     required: true
   glob:
-    description: Glob pattern to search test files.
+    description: |
+      Glob pattern to search test files. Multiple patterns can be specified, one per line.
+
+      e.g.
+      spec/**/*_spec.rb
+      packages/*/spec/**/*_spec.rb
     required: true
   index:
     description: 0-based index of test node.
@@ -35,12 +40,18 @@ runs:
       working-directory: ${{ inputs.working-directory }}
     - id: split-tests
       run: |
+        TESTS_GLOB_OPTIONS=()
+        while read -r TESTS_GLOB; do
+          if [ -n "${TESTS_GLOB}" ]; then
+            TESTS_GLOB_OPTIONS+=(--tests-glob "${TESTS_GLOB}")
+          fi
+        done <<< "${{ inputs.glob }}"
         PATHS=$(
           ./split-test \
             --junit-xml-report-dir "${{ inputs.reports }}" \
             --node-index "${{ inputs.index }}" \
             --node-total "${{ inputs.total }}" \
-            --tests-glob "${{ inputs.glob }}" |
+            "${TESTS_GLOB_OPTIONS[@]}" |
             sed "s;^$(pwd)/;;" |
             tr '\n' ' '
         )
