@@ -64,9 +64,17 @@ jobs:
   - Required
   - Example: `tmp/junit-xml-reports`
 - `glob`
-  - Glob pattern to search test files.
+  - Glob pattern to search test files. Multiple patterns can be specified, one per line.
   - Required
   - Example: `spec/**/*_spec.rb`
+  - Example with multiple patterns:
+
+    ```yaml
+    glob: |
+      spec/**/*_spec.rb
+      packages/*/spec/**/*_spec.rb
+    ```
+
 - `index`
   - 0-based index of test node.
   - Required
