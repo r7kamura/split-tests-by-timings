@@ -68,13 +68,11 @@ jobs:
   - Required
   - Example: `spec/**/*_spec.rb`
   - Example with multiple patterns:
-
     ```yaml
     glob: |
       spec/**/*_spec.rb
       packages/*/spec/**/*_spec.rb
     ```
-
 - `index`
   - 0-based index of test node.
   - Required
