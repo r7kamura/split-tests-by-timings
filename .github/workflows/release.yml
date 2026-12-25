@@ -9,6 +9,16 @@ on:
 
 jobs:
   release:
-    uses: r7kamura/workflows/.github/workflows/release-action-with-version.yml@main
     permissions:
       contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - id: release
+        uses: r7kamura/version-release@v0.2.0
+      - if: steps.release.outputs.released == 'true'
+        uses: r7kamura/sync-major-tag@v0.1.0
+        with:
+          tag: ${{ steps.release.outputs.tag }}

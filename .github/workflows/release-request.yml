@@ -1,0 +1,22 @@
+name: release-request
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Next version (e.g. 1.2.3).
+        required: true
+        type: string
+
+jobs:
+  run:
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: echo "${{ inputs.version }}" > VERSION
+      - uses: r7kamura/release-request@v1.0.0
+        with:
+          version: ${{ inputs.version }}
